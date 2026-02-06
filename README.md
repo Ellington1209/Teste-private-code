@@ -2,6 +2,15 @@
 
 Sistema web de receitas com autenticação, comentários e avaliações, desenvolvido em Laravel 12.
 
+# Deixei rodando nesse servidor para faciliar
+    http://143.198.110.41/
+# Login
+    email :ellington@example.com
+    senha: 13245678
+
+    email:mara@example.com
+    senha: 12345678
+
 ## 🚀 Como rodar
 
 ### Pré-requisitos
@@ -15,15 +24,18 @@ Sistema web de receitas com autenticação, comentários e avaliações, desenvo
 git clone <repo-url>
 cd code-servicos-teste
 
-# Suba os containers
-docker compose up -d
+cp .env.example .env
+
+# Instala dependências PHP (gera vendor/)
+docker run --rm -v "$PWD":/app -w /app composer:2 composer install
+
+# Sobe os containers
+docker compose -f compose.yaml up -d --build
 
 # Instale as dependências
-docker compose exec laravel.test composer install
 docker compose exec laravel.test npm install
 
-# Configure o ambiente
-cp .env.example .env
+# Gera key
 docker compose exec laravel.test php artisan key:generate
 
 # Execute as migrations
